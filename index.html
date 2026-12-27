@@ -228,6 +228,88 @@
       .profile-card{padding:20px}
     }
 
+  
+    /* Final desktop spacing correction: give the main content more room from the sidebar. */
+    @media (min-width: 721px) {
+      .wrap {
+        margin-left: clamp(292px, 18.4vw, 310px) !important;
+        margin-right: 38px !important;
+        width: calc(100% - clamp(292px, 18.4vw, 310px) - 38px) !important;
+        max-width: none;
+      }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: auto !important; margin: 0 14px !important; }
+    }
+
+  
+    /* Corrected desktop alignment: wider gutter between fixed sidebar and page content. */
+    @media (min-width: 721px) {
+      main > .wrap {
+        margin-left: clamp(320px, 20vw, 360px) !important;
+        margin-right: 42px !important;
+        width: calc(100% - clamp(320px, 20vw, 360px) - 42px) !important;
+        max-width: none !important;
+      }
+    }
+    @media (max-width: 720px) {
+      main > .wrap {
+        width: auto !important;
+        margin: 0 14px !important;
+      }
+    }
+
+  
+    /* Sidebar-specific fix: keep the wordmark inside the panel and prevent FAQ/contact
+       links from colliding with the rounded bottom edge. */
+    @media (min-width: 721px) {
+      header {
+        width: 230px !important;
+        padding: 20px 14px 16px !important;
+        overflow: hidden;
+      }
+      header nav {
+        height: 100%;
+        min-height: 0;
+        gap: 14px !important;
+      }
+      header .brand {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 5px 8px 5px 12px !important;
+        margin: 0 !important;
+        font-size: .88rem !important;
+        letter-spacing: .035em !important;
+        line-height: 1.3 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: clip;
+      }
+      header .navlinks {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: calc(100vh - 170px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0 4px 20px 0;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(66,221,245,.35) transparent;
+        gap: 4px !important;
+      }
+      header .navlinks a {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 10px !important;
+        line-height: 1.35;
+      }
+      header .sidebar-bottom {
+        flex: 0 0 auto;
+        margin-top: 0;
+      }
+    }
+
   </style>
 
   <script type="application/ld+json">
@@ -374,6 +456,7 @@
             <p>A machine-learning classification project using an Artificial Neural Network to explore a healthcare dataset and evaluate predictive performance.</p>
             <ul><li>Explored and prepared the classification dataset</li><li>Built and trained an ANN model</li><li>Evaluated predictions with classification metrics</li><li>Prepared a confusion matrix and training-performance visualizations</li></ul>
             <div class="tags"><span class="tag">Python</span><span class="tag">ANN</span><span class="tag">Classification</span><span class="tag">Model evaluation</span></div>
+            <p><a class="btn secondary" href="https://github.com/04karthik/Breast-Cancer-Classification-ANN" target="_blank" rel="noopener">Explore ANN project on GitHub ↗</a></p>
           </article>
           <article class="card project" data-category="python">
             <div class="project-type">Website · Portfolio development</div><h3>Personal Portfolio Website</h3>
